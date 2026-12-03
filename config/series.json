@@ -9,7 +9,115 @@
       "decimals": 0,
       "freq": "QoQ",
       "mode": "YoY",
-      "desc": "Inflation-adjusted value of everything the US produces, in chained 2017 dollars, published quarterly by the BEA; the tile shows growth over the past year. Trend growth is roughly 2% a year. Two negative quarters is a popular recession rule of thumb, but the NBER's official dating looks at a wider set of indicators. Each quarter is estimated three times and revised later.",
+      "annualize": true,
+      "desc": "Inflation-adjusted value of everything the US produces, in chained 2017 dollars, published quarterly by the BEA; the tile shows growth over the past year, and the QoQ view shows the annualized rate quoted in headlines. Trend growth is roughly 2% a year. Two negative quarters is a popular recession rule of thumb, but the NBER's official dating looks at a wider set of indicators. Each quarter is estimated three times and revised later.",
+      "good": "up"
+    },
+    "GDPNow": {
+      "source": "fred",
+      "id": "GDPNOW",
+      "label": "GDPNow: Current-Quarter Estimate (Atlanta Fed)",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "QoQ",
+      "mode": "Level",
+      "desc": "The Atlanta Fed's GDPNow model estimate of real GDP growth for the current quarter, at an annual rate, updated several times a month as new data arrive. It gives a running read on growth before BEA's first estimate. Caveat: it's a model, not a survey of economists, and early-quarter estimates can swing by a point or more. FRED keeps the latest estimate for each quarter.",
+      "short": "GDPNow",
+      "good": "up"
+    },
+    "RealPCE": {
+      "source": "fred",
+      "id": "PCEC96",
+      "label": "Real Consumer Spending",
+      "unit": "B$",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": "Inflation-adjusted consumer spending on goods and services, from the BEA's monthly personal income and outlays report, in chained 2017 dollars; the tile shows growth over the past year. Consumer spending is about two-thirds of GDP, so this is the best monthly read on it. Services make up about two-thirds of the total. Revised along with GDP.",
+      "short": "Real Spending",
+      "good": "up"
+    },
+    "RealRetail": {
+      "source": "fred",
+      "id": "RRSFS",
+      "label": "Real Retail Sales",
+      "unit": "M$",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": "Retail and restaurant sales adjusted for inflation with CPI, compiled by the St. Louis Fed from Census data, monthly; the tile shows growth over the past year. It strips out the price effects that lift ordinary retail sales, so it shows whether people are buying more or just paying more. Covers goods and restaurants only, not most services.",
+      "short": "Real Retail Sales",
+      "good": "up"
+    },
+    "RealIncome": {
+      "source": "fred",
+      "id": "DSPIC96",
+      "label": "Real Disposable Income",
+      "unit": "B$",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": "After-tax personal income adjusted for inflation, from the BEA, monthly, in chained 2017 dollars; the tile shows growth over the past year. It sets what households can afford: when spending grows faster than this, people are saving less or borrowing more. Caveat: one-off payments, like the 2020–21 stimulus checks, cause huge spikes, so look past them.",
+      "short": "Real Income",
+      "good": "up"
+    },
+    "SavingRate": {
+      "source": "fred",
+      "id": "PSAVERT",
+      "label": "Personal Saving Rate",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": "Share of after-tax income that households don't spend, from the BEA, monthly. A low rate means consumers are stretching to keep spending and have less cushion; a rising rate can signal caution. It averaged around 6–7% in the 2010s and spiked above 30% in April 2020. Caveat: often revised substantially, including in annual GDP revisions.",
+      "short": "Saving Rate"
+    },
+    "DebtService": {
+      "source": "fred",
+      "id": "TDSP",
+      "label": "Household Debt Payments (% of Income)",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "QoQ",
+      "mode": "Level",
+      "desc": "Required household payments on mortgages and consumer debt as a share of after-tax income, quarterly from the Federal Reserve. Lower means households have more room to spend and absorb shocks; it hit record lows in 2020–21 after people refinanced at low rates. Caveat: published with a lag of about two quarters and revised.",
+      "short": "Debt Payments",
+      "good": "down"
+    },
+    "IndPro": {
+      "source": "fred",
+      "id": "INDPRO",
+      "label": "Industrial Production",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": "Real output of US factories, mines and utilities, from the Federal Reserve, monthly, as an index (2017 = 100); the tile shows growth over the past year. It's one of the indicators the NBER uses to date recessions. Caveat: industry is under a fifth of the economy, and utility output swings with the weather.",
+      "short": "Industrial Production",
+      "good": "up"
+    },
+    "CapUtil": {
+      "source": "fred",
+      "id": "TCU",
+      "label": "Capacity Utilization",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": "Share of factory, mine and utility capacity in use, from the Federal Reserve, monthly. High readings (above about 80%) mean tight capacity, which can push up prices and spur investment; low readings mean slack. The long-run average is about 79–80%. Caveat: it has drifted lower over decades, so compare with recent years.",
+      "short": "Capacity Use",
+      "good": "up"
+    },
+    "CoreCapex": {
+      "source": "fred",
+      "id": "NEWORDER",
+      "label": "Core Capital Goods Orders",
+      "unit": "M$",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": "New orders for nondefense capital goods excluding aircraft ('core capital goods'), from the Census Bureau, monthly, in millions of dollars; the tile shows growth over the past year. It's the best monthly gauge of business investment plans and feeds GDP equipment spending. Caveat: not adjusted for inflation, and the advance figure is revised about a week later.",
+      "short": "Core Capex Orders",
       "good": "up"
     },
     "RetailSales": {
@@ -315,6 +423,18 @@
       "mode": "Level",
       "desc": "Extra yield investors demand to hold Moody's Baa-rated corporate bonds (the lowest investment grade) instead of 10-year Treasuries, daily. It widens when lenders worry about defaults and narrows when credit is easy. It peaked near 6 percentage points in the 2008 crisis; readings around 2 or below indicate easy credit conditions.",
       "short": "Credit Spread (Baa)",
+      "good": "down"
+    },
+    "CCDelinquency": {
+      "source": "fred",
+      "id": "DRCCLACBS",
+      "label": "Credit Card Delinquency Rate",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "QoQ",
+      "mode": "Level",
+      "desc": "Share of credit card balances at commercial banks that are 30 or more days past due, seasonally adjusted, quarterly from the Federal Reserve. Rising delinquencies are an early sign of household stress, usually starting with lower-income borrowers. It peaked near 7% in 2009 and hit record lows in 2021. Covers bank cards only, published about two months after quarter end.",
+      "short": "Card Delinquency",
       "good": "down"
     },
     "Mortgage30": {
@@ -708,6 +828,49 @@
             "Dollar",
             "Oil",
             "Gold"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "growth.html",
+      "title": "Growth",
+      "groups": [
+        {
+          "title": "Output",
+          "series": [
+            "RealGDP",
+            "GDPNow"
+          ]
+        },
+        {
+          "title": "Consumer Spending",
+          "series": [
+            "RealPCE",
+            "RetailSales",
+            "RealRetail"
+          ]
+        },
+        {
+          "title": "Income & Savings",
+          "series": [
+            "RealIncome",
+            "SavingRate"
+          ]
+        },
+        {
+          "title": "Consumer Health",
+          "series": [
+            "CCDelinquency",
+            "DebtService"
+          ]
+        },
+        {
+          "title": "Business Activity",
+          "series": [
+            "IndPro",
+            "CapUtil",
+            "CoreCapex"
           ]
         }
       ]

@@ -58,6 +58,12 @@ Curation choices:
 - **Eleven sector price charts become one ranked bar chart of returns.** Cleveland & McGill show position along a common scale is read more accurately than comparing separate charts [4].
 
 **Modules per page** (reviewed for the measures the Fed and most economists watch):
+- **Growth & Consumer:**
+  - real GDP (quarterly view at the annualized rate BEA headlines use) and the Atlanta Fed's GDPNow estimate
+  - real consumer spending, retail sales, real retail sales
+  - real disposable income, personal saving rate
+  - credit card delinquency, household debt payments as a share of income
+  - industrial production, capacity utilization, core capital goods orders
 - **Inflation:**
   - headline and core PCE and CPI
   - underlying trend: supercore PCE (services ex-housing), Dallas Fed trimmed-mean PCE, shelter CPI

@@ -84,6 +84,17 @@ function changeBetween(current, prior, kind) {
   return current - prior;
 }
 
+// Compound a one-period percent change to a yearly pace, the way BEA
+// reports GDP ("grew at a 4.3% annual rate").
+function annualizeChange(current, prior, periodsPerYear) {
+  return (Math.pow(current / prior, periodsPerYear) - 1) * 100;
+}
+
+// Whether this series' MoM/QoQ view is shown at an annual rate.
+function isAnnualized(cfg) {
+  return !!cfg.annualize && changeKind(cfg) === 'pct';
+}
+
 // Turns level observations into the series shown for a mode.
 // obs must be ascending by date and already sampled to the display frequency.
 function buildModeSeries(obs, cfg, mode) {
@@ -111,9 +122,12 @@ function buildModeSeries(obs, cfg, mode) {
       if (obs[i - 1].value === 0) continue;
       const gapDays = (Date.parse(obs[i].date) - Date.parse(obs[i - 1].date)) / 86400000;
       if (gapDays > maxGapDays) continue;
-      out.push({ date: obs[i].date, value: changeBetween(obs[i].value, obs[i - 1].value, kind) });
+      const value = isAnnualized(cfg)
+        ? annualizeChange(obs[i].value, obs[i - 1].value, mode === 'QoQ' ? 4 : 12)
+        : changeBetween(obs[i].value, obs[i - 1].value, kind);
+      out.push({ date: obs[i].date, value });
     }
-    return Object.assign({ mode, obs: out, showSign: true }, changeFormat);
+    return Object.assign({ mode, obs: out, showSign: true, annualized: isAnnualized(cfg) }, changeFormat);
   }
 
   return { mode: 'Level', obs: obs.slice(), unit: cfg.unit, decimals: cfg.decimals, showSign: false };
