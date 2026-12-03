@@ -206,7 +206,8 @@ function renderModule(name) {
   const head = formatDisplayValue(latest.value, Object.assign({}, display, { unit: u.pre === '$' ? '$' : '' }));
   valEl.innerHTML = escapeHtml(head) +
     (u.post.trim() ? '<span class="module-unit">' + escapeHtml(u.post.trim()) + '</span>' : '');
-  const modeText = display.mode === 'Level' ? '' : ' · ' + display.mode + ' change';
+  const modeText = display.mode === 'Level' ? '' :
+    ' · ' + display.mode + (display.annualized ? ' change, annual rate' : ' change');
   document.getElementById('date-' + name).textContent =
     formatObsDate(latest.date, 'long', quarterly) + modeText;
 

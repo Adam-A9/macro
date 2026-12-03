@@ -19,7 +19,7 @@ async function loadFullHistoryChart() {
     document.getElementById('series-id').textContent =
       (cfg.source === 'market' ? 'Yahoo Finance · ' : 'FRED · ') + cfg.id;
     document.getElementById('series-interval').textContent =
-      (view === 'Level' ? 'Level' : view + ' change') +
+      (view === 'Level' ? 'Level' : view + (isAnnualized(cfg) ? ' change, annual rate' : ' change')) +
       ' · shaded: recessions' + (reference ? ' · dashed: ' + reference.label : '');
 
     const display = buildModeSeries(cfg.obs, cfg, view);

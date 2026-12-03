@@ -58,6 +58,22 @@ describe('module view modes', () => {
   });
 });
 
+describe('annualized quarterly change', () => {
+  const gdp = [{ date: '2026-04-01', value: 24408.011 }, { date: '2026-07-01', value: 24665.201 }];
+
+  it('compounds QoQ to an annual rate like BEA headlines (Q3 2026: 4.3%)', () => {
+    const d = buildModeSeries(gdp, { unit: 'B$', decimals: 0, freq: 'QoQ', annualize: true }, 'QoQ');
+    assert.closeTo(d.obs[0].value, 4.28, 0.01);
+    assert.isTrue(d.annualized);
+  });
+
+  it('leaves other series as plain period changes', () => {
+    const d = buildModeSeries(gdp, { unit: 'B$', decimals: 0, freq: 'QoQ' }, 'QoQ');
+    assert.closeTo(d.obs[0].value, 1.05, 0.01);
+    assert.isFalse(d.annualized);
+  });
+});
+
 describe('formatObsDate', () => {
   it('formats monthly, quarterly and daily dates', () => {
     assert.equal(formatObsDate('2026-10-01', 'long'), 'Oct 2026');
