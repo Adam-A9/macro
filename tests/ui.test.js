@@ -67,43 +67,33 @@ describe('zoomWindow', () => {
   });
 });
 
-describe('moveQuality', () => {
-  const series = (vals, mode, unit) => ({ mode: mode || 'Level', unit: unit || '%', decimals: 1,
-    obs: vals.map((v, i) => ({ date: '2025-' + String(i + 1).padStart(2, '0') + '-01', value: v })) });
-  const base = [4.0, 4.1, 4.0, 4.1, 4.0, 4.1, 4.0];
+describe('extremeSince', () => {
+  const obs = vals => vals.map((v, i) => ({ date: (2000 + i) + '-01-01', value: v }));
 
-  it('down is green when lower is better (unemployment)', () => {
-    const m = moveQuality(series(base.concat([3.8])), { good: 'down', unit: '%' });
-    assert.equal(m.dir, 'down'); assert.equal(m.tone, 'good'); assert.equal(m.word, 'better');
+  it('reports the longer of "highest since" and "lowest since"', () => {
+    const e = extremeSince(obs([5, 3, 4, 2, 3, 4.5]));   // above everything back to 2000
+    assert.deepInclude(e, { kind: 'high', record: false });
+    assert.equal(e.since.date, '2000-01-01');
+    assert.equal(extremeText(e, false).slice(0, 13), 'Highest since');
   });
 
-  it('up is red when lower is better, green when higher is better', () => {
-    assert.equal(moveQuality(series(base.concat([4.3])), { good: 'down', unit: '%' }).tone, 'bad');
-    assert.equal(moveQuality(series(base.concat([4.3])), { good: 'up', unit: '%' }).tone, 'good');
+  it('picks low when the drop is the more unusual move', () => {
+    const e = extremeSince(obs([1, 4, 5, 3, 3.5, 2]));
+    assert.equal(e.kind, 'low'); assert.equal(e.since.date, '2000-01-01');
   });
 
-  it('compares 12-mo changes with the previous 12-mo change, not their sign', () => {
-    // Still positive growth, but slower than before: worse.
-    const m = moveQuality(series([2.4, 2.3, 2.4, 2.3, 2.2, 2.07], 'YoY'), { good: 'up' });
-    assert.equal(m.dir, 'down'); assert.equal(m.tone, 'bad');
+  it('flags records when no earlier reading was as extreme', () => {
+    const e = extremeSince(obs([2, 3, 1, 4]));
+    assert.isTrue(e.record); assert.equal(e.kind, 'high');
+    assert.equal(extremeText(e, false), 'Record high (data since 2000)');
   });
 
-  it('inflation is better when it moves toward the target', () => {
-    assert.equal(moveQuality(series([3, 3.1, 3, 3.1, 3.72, 4.08], 'YoY'), { good: { target: 2 } }).tone, 'bad');
-    assert.equal(moveQuality(series([3, 3.1, 3, 3.1, 3.6, 3.0], 'YoY'), { good: { target: 2 } }).tone, 'good');
+  it('says unchanged when the latest equals the previous reading', () => {
+    assert.equal(extremeSince(obs([2, 3, 3])).kind, 'same');
   });
 
-  it('colors even small moves; gray only when unchanged or with no good direction', () => {
-    assert.equal(moveQuality(series(base.concat([4.01])), { good: 'down', unit: '%' }).tone, 'bad');
-    const same = moveQuality(series([4.0, 4.0]), { good: 'down', unit: '%' });
-    assert.equal(same.dir, 'flat'); assert.equal(same.tone, 'neutral');
-    const fed = moveQuality(series([3.75, 3.88]), { unit: '%' });
-    assert.equal(fed.dir, 'up'); assert.equal(fed.tone, 'neutral');
-  });
-
-  it('returns the previous reading for the footer', () => {
-    const m = moveQuality(series([3.72, 4.08], 'YoY'), { good: { target: 2 } });
-    assert.equal(m.prev.value, 3.72);
+  it('needs at least two readings', () => {
+    assert.isNull(extremeSince(obs([2])));
   });
 });
 
