@@ -289,28 +289,36 @@ function monthYear(date) {
   return date.slice(5, 7) + '/' + date.slice(2, 4);
 }
 
-function moveQuality(display, cfg) {
-  const obs = display.obs;
-  if (obs.length < 2) return null;
-  const prev = obs[obs.length - 2], latest = obs[obs.length - 1];
-  const delta = latest.value - prev.value;
-  const dir = Math.abs(delta) < 1e-9 ? 'flat' : delta > 0 ? 'up' : 'down';
-  const good = cfg.good;
-  let tone = 'neutral', word = 'no good or bad direction';
-  if (good) {
-    let better;
-    if (good.target != null) {
-      // Distance to target only makes sense for rates (12-mo changes, % levels).
-      if (display.mode === 'Level' && cfg.unit !== '%') better = null;
-      else better = Math.abs(prev.value - good.target) - Math.abs(latest.value - good.target);
-    } else {
-      better = good === 'down' ? -delta : delta;
+// How far back you have to go to find a reading as high (or as low) as the
+// latest one. Every reading is both "highest since" one date and "lowest
+// since" another; one of the two is always trivial, so return the one that
+// reaches further back. record: no earlier reading was as extreme.
+function extremeSince(obs) {
+  const n = obs.length;
+  if (n < 2) return null;
+  const v = obs[n - 1].value;
+  const back = higher => {
+    for (let i = n - 2; i >= 0; i--) {
+      if (higher ? obs[i].value >= v : obs[i].value <= v) return i;
     }
-    if (better == null) { tone = 'neutral'; word = 'no good or bad direction in this view'; }
-    else if (Math.abs(better) < 1e-9) { tone = 'neutral'; word = 'unchanged'; }
-    else { tone = better > 0 ? 'good' : 'bad'; word = better > 0 ? 'better' : 'worse'; }
-  }
-  return { prev, latest, dir, tone, word };
+    return -1;
+  };
+  const hi = back(true), lo = back(false);
+  if (obs[n - 2].value === v) return { kind: 'same', since: obs[n - 2] };
+  const kind = hi < lo ? 'high' : 'low';      // the smaller index reaches further back
+  const i = Math.min(hi, lo);
+  return i < 0 ? { kind, record: true, since: obs[0] } : { kind, record: false, since: obs[i] };
+}
+
+// Footer text for a tile, e.g. "Highest since Mar '23".
+function extremeText(e, quarterly) {
+  if (!e) return '';
+  const when = formatObsDate(e.since.date, 'short', quarterly);
+  if (e.kind === 'same') return 'Unchanged from ' + when;
+  const word = e.kind === 'high' ? 'high' : 'low';
+  return e.record
+    ? 'Record ' + word + ' (data since ' + e.since.date.slice(0, 4) + ')'
+    : (e.kind === 'high' ? 'Highest' : 'Lowest') + ' since ' + when;
 }
 
 function tileHtml(name) {
@@ -323,7 +331,7 @@ function tileHtml(name) {
     '<span class="tile-value is-loading">…</span>' +
     '<span class="tile-spark"></span>' +
     '<span class="tile-range"><span class="tile-from"></span><span class="tile-to"></span></span>' +
-    '<span class="tile-foot"><span class="tile-prev"></span> <span class="tile-arrow"></span></span>' +
+    '<span class="tile-foot"></span>' +
   '</a>';
 }
 
@@ -387,22 +395,11 @@ function updateGlanceRow(name) {
   tile.querySelector('.tile-from').textContent = monthYear(spark[0].date);
   tile.querySelector('.tile-to').textContent = monthYear(latest.date);
 
-  // Footer: the previous reading (same measure as the big number) and an
-  // arrow colored by whether the move is good for this series.
-  const m = moveQuality(display, cfg);
-  const prevEl = tile.querySelector('.tile-prev'), arrowEl = tile.querySelector('.tile-arrow');
-  if (m) {
-    prevEl.innerHTML = 'Prev (' + escapeHtml(formatObsDate(m.prev.date, 'short', quarterly)) + ') <b>' +
-      escapeHtml(formatDisplayValue(m.prev.value, display)) + '</b>';
-    arrowEl.textContent = m.dir === 'up' ? '▲' : m.dir === 'down' ? '▼' : '→';
-    arrowEl.className = 'tile-arrow arrow-' + m.tone;
-    arrowEl.title = 'Since the previous reading: ' + m.word;
-  } else {
-    prevEl.textContent = ''; arrowEl.textContent = '';
-  }
+  // Footer: how unusual the latest reading is ("Highest since Mar '23").
+  const foot = extremeText(extremeSince(obs), quarterly);
+  tile.querySelector('.tile-foot').textContent = foot;
   tile.setAttribute('aria-label', cfg.label + (VIEW_WORDS[display.mode] ? ', ' + VIEW_WORDS[display.mode] : '') + ': ' +
-    formatDisplayValue(latest.value, display) +
-    (m ? '; previous ' + formatDisplayValue(m.prev.value, display) + ', ' + m.word : '') + '. Show full charts.');
+    formatDisplayValue(latest.value, display) + (foot ? '; ' + foot.toLowerCase() : '') + '. Show full charts.');
 }
 
 // Scroll to a module and briefly highlight it.
