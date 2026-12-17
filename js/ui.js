@@ -290,38 +290,6 @@ function monthYear(date) {
   return date.slice(5, 7) + '/' + date.slice(2, 4);
 }
 
-// How far back you have to go to find a reading as high (or as low) as the
-// latest one. Every reading is both "highest since" one date and "lowest
-// since" another; one of the two is always trivial, so return the one that
-// reaches further back. record: no earlier reading was as extreme.
-function extremeSince(obs) {
-  const n = obs.length;
-  if (n < 2) return null;
-  const v = obs[n - 1].value;
-  const back = higher => {
-    for (let i = n - 2; i >= 0; i--) {
-      if (higher ? obs[i].value >= v : obs[i].value <= v) return i;
-    }
-    return -1;
-  };
-  const hi = back(true), lo = back(false);
-  if (obs[n - 2].value === v) return { kind: 'same', since: obs[n - 2] };
-  const kind = hi < lo ? 'high' : 'low';      // the smaller index reaches further back
-  const i = Math.min(hi, lo);
-  return i < 0 ? { kind, record: true, since: obs[0] } : { kind, record: false, since: obs[i] };
-}
-
-// Footer text for a tile, e.g. "Highest since Mar '23".
-function extremeText(e, quarterly) {
-  if (!e) return '';
-  const when = formatObsDate(e.since.date, 'short', quarterly);
-  if (e.kind === 'same') return 'Unchanged from ' + when;
-  const word = e.kind === 'high' ? 'high' : 'low';
-  return e.record
-    ? 'Record ' + word + ' (data since ' + e.since.date.slice(0, 4) + ')'
-    : (e.kind === 'high' ? 'Highest' : 'Lowest') + ' since ' + when;
-}
-
 function tileHtml(name) {
   const cfg = SERIES[name];
   return '<a class="tile" href="#card-' + name + '" data-series="' + name + '" id="glance-' + name + '">' +
@@ -332,7 +300,6 @@ function tileHtml(name) {
     '<span class="tile-value is-loading">…</span>' +
     '<span class="tile-spark"></span>' +
     '<span class="tile-range"><span class="tile-from"></span><span class="tile-to"></span></span>' +
-    '<span class="tile-foot"></span>' +
   '</a>';
 }
 
@@ -374,7 +341,6 @@ function updateGlanceRow(name) {
   const tile = document.getElementById('glance-' + name);
   const cfg = SERIES[name], raw = seriesRawData[name];
   if (!tile || !cfg || !raw) return;
-  const quarterly = cfg.freq === 'QoQ';
   const display = buildModeSeries(raw, cfg, getMode(name));
   const obs = display.obs;
   if (!obs.length) return;
@@ -396,11 +362,8 @@ function updateGlanceRow(name) {
   tile.querySelector('.tile-from').textContent = monthYear(spark[0].date);
   tile.querySelector('.tile-to').textContent = monthYear(latest.date);
 
-  // Footer: how unusual the latest reading is ("Highest since Mar '23").
-  const foot = extremeText(extremeSince(obs), quarterly);
-  tile.querySelector('.tile-foot').textContent = foot;
   tile.setAttribute('aria-label', cfg.label + (VIEW_WORDS[display.mode] ? ', ' + VIEW_WORDS[display.mode] : '') + ': ' +
-    formatDisplayValue(latest.value, display) + (foot ? '; ' + foot.toLowerCase() : '') + '. Show full charts.');
+    formatDisplayValue(latest.value, display) + '. Show full charts.');
 }
 
 // Scroll to a module and briefly highlight it.

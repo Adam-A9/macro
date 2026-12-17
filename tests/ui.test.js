@@ -67,36 +67,6 @@ describe('zoomWindow', () => {
   });
 });
 
-describe('extremeSince', () => {
-  const obs = vals => vals.map((v, i) => ({ date: (2000 + i) + '-01-01', value: v }));
-
-  it('reports the longer of "highest since" and "lowest since"', () => {
-    const e = extremeSince(obs([5, 3, 4, 2, 3, 4.5]));   // above everything back to 2000
-    assert.deepInclude(e, { kind: 'high', record: false });
-    assert.equal(e.since.date, '2000-01-01');
-    assert.equal(extremeText(e, false).slice(0, 13), 'Highest since');
-  });
-
-  it('picks low when the drop is the more unusual move', () => {
-    const e = extremeSince(obs([1, 4, 5, 3, 3.5, 2]));
-    assert.equal(e.kind, 'low'); assert.equal(e.since.date, '2000-01-01');
-  });
-
-  it('flags records when no earlier reading was as extreme', () => {
-    const e = extremeSince(obs([2, 3, 1, 4]));
-    assert.isTrue(e.record); assert.equal(e.kind, 'high');
-    assert.equal(extremeText(e, false), 'Record high (data since 2000)');
-  });
-
-  it('says unchanged when the latest equals the previous reading', () => {
-    assert.equal(extremeSince(obs([2, 3, 3])).kind, 'same');
-  });
-
-  it('needs at least two readings', () => {
-    assert.isNull(extremeSince(obs([2])));
-  });
-});
-
 describe('monthYear', () => {
   it('formats dates as mm/yy for the tile sparkline range', () => {
     assert.equal(monthYear('2024-10-01'), '10/24');
