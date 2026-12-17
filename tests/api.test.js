@@ -12,6 +12,10 @@ describe('module view modes', () => {
   it('labels quarterly series QoQ and others MoM', () => {
     assert.deepEqual(seriesModes({ freq: 'MoM' }), ['Level', 'MoM', 'YoY']);
     assert.deepEqual(seriesModes({ freq: 'QoQ' }), ['Level', 'QoQ', 'YoY']);
+    // No Level button where the default view is a change (CPI, GDP, retail sales).
+    assert.deepEqual(seriesModes({ freq: 'MoM', mode: 'YoY' }), ['MoM', 'YoY']);
+    assert.deepEqual(seriesModes({ freq: 'QoQ', mode: 'YoY' }), ['QoQ', 'YoY']);
+    assert.deepEqual(seriesModes({ freq: 'MoM', mode: 'Level' }), ['Level', 'MoM', 'YoY']);
   });
 
   it('measures % series in percentage points and others in percent', () => {

@@ -75,8 +75,11 @@ function periodLabel(cfg) {
   return cfg.freq === 'QoQ' ? 'QoQ' : 'MoM';
 }
 
+// Series that default to a change view (indexes like CPI, dollar amounts like
+// GDP) get no Level button: their raw level means little on its own.
 function seriesModes(cfg) {
-  return ['Level', periodLabel(cfg), 'YoY'];
+  const changes = [periodLabel(cfg), 'YoY'];
+  return cfg.mode && cfg.mode !== 'Level' ? changes : ['Level'].concat(changes);
 }
 
 function changeBetween(current, prior, kind) {
