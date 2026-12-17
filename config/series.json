@@ -901,49 +901,6 @@
       ]
     },
     {
-      "file": "signals.html",
-      "title": "Signals",
-      "groups": [
-        {
-          "title": "Growth",
-          "series": [
-            "ActivityIndex",
-            "WeeklyIndex",
-            "Coincident"
-          ]
-        },
-        {
-          "title": "Recession",
-          "series": [
-            "RecessionProb",
-            "SahmRule"
-          ]
-        },
-        {
-          "title": "Stress",
-          "series": [
-            "StressIndex",
-            "FinConditions"
-          ]
-        },
-        {
-          "title": "Labor",
-          "series": [
-            "LaborConditions",
-            "LaborMomentum"
-          ]
-        },
-        {
-          "title": "Uncertainty",
-          "series": [
-            "PolicyUncertainty",
-            "Unemployment",
-            "CPI"
-          ]
-        }
-      ]
-    },
-    {
       "file": "markets.html",
       "title": "Markets",
       "groups": [
@@ -1137,6 +1094,49 @@
           "title": "Builders",
           "series": [
             "Homebuilders"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "signals.html",
+      "title": "Signals",
+      "groups": [
+        {
+          "title": "Growth",
+          "series": [
+            "ActivityIndex",
+            "WeeklyIndex",
+            "Coincident"
+          ]
+        },
+        {
+          "title": "Recession",
+          "series": [
+            "RecessionProb",
+            "SahmRule"
+          ]
+        },
+        {
+          "title": "Stress",
+          "series": [
+            "StressIndex",
+            "FinConditions"
+          ]
+        },
+        {
+          "title": "Labor",
+          "series": [
+            "LaborConditions",
+            "LaborMomentum"
+          ]
+        },
+        {
+          "title": "Uncertainty",
+          "series": [
+            "PolicyUncertainty",
+            "Unemployment",
+            "CPI"
           ]
         }
       ]
