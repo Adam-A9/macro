@@ -13,6 +13,112 @@
       "desc": "Inflation-adjusted value of everything the US produces, in chained 2017 dollars, published quarterly by the BEA; the tile shows growth over the past year, and the QoQ view shows the annualized rate quoted in headlines. Trend growth is roughly 2% a year. Two negative quarters is a popular recession rule of thumb, but the NBER's official dating looks at a wider set of indicators. Each quarter is estimated three times and revised later.",
       "good": "up"
     },
+    "ActivityIndex": {
+      "source": "fred",
+      "id": "CFNAIMA3",
+      "label": "Chicago Fed National Activity Index (3-mo avg)",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "change": "diff",
+      "target": {
+        "Level": -0.7,
+        "label": "Recession line"
+      },
+      "desc": ""
+    },
+    "WeeklyIndex": {
+      "source": "fred",
+      "id": "WEI",
+      "label": "Weekly Economic Index (Dallas Fed)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "sample": "monthly",
+      "mode": "Level",
+      "desc": ""
+    },
+    "Coincident": {
+      "source": "fred",
+      "id": "USPHCI",
+      "label": "Coincident Economic Activity Index (Philadelphia Fed)",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": ""
+    },
+    "RecessionProb": {
+      "source": "fred",
+      "id": "RECPROUSM156N",
+      "label": "Recession Probability (Chauvet-Piger)",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "StressIndex": {
+      "source": "fred",
+      "id": "STLFSI4",
+      "label": "Financial Stress Index (St. Louis Fed)",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "sample": "monthly",
+      "mode": "Level",
+      "change": "diff",
+      "target": {
+        "Level": 0,
+        "label": "Average stress"
+      },
+      "desc": ""
+    },
+    "LaborConditions": {
+      "source": "fred",
+      "id": "FRBKCLMCILA",
+      "label": "Labor Market Conditions: Level (Kansas City Fed)",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "change": "diff",
+      "target": {
+        "Level": 0,
+        "label": "Long-run average"
+      },
+      "desc": ""
+    },
+    "LaborMomentum": {
+      "source": "fred",
+      "id": "FRBKCLMCIM",
+      "label": "Labor Market Conditions: Momentum (Kansas City Fed)",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "change": "diff",
+      "target": {
+        "Level": 0,
+        "label": "No change"
+      },
+      "desc": ""
+    },
+    "PolicyUncertainty": {
+      "source": "fred",
+      "id": "USEPUINDXM",
+      "label": "Economic Policy Uncertainty Index",
+      "unit": "",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "Level",
+      "target": {
+        "Level": 100,
+        "label": "1985–2009 average"
+      },
+      "desc": ""
+    },
     "GDPNow": {
       "source": "fred",
       "id": "GDPNOW",
@@ -790,6 +896,49 @@
           "series": [
             "CreditSpread",
             "SP500"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "signals.html",
+      "title": "Signals",
+      "groups": [
+        {
+          "title": "Growth",
+          "series": [
+            "ActivityIndex",
+            "WeeklyIndex",
+            "Coincident"
+          ]
+        },
+        {
+          "title": "Recession",
+          "series": [
+            "RecessionProb",
+            "SahmRule"
+          ]
+        },
+        {
+          "title": "Stress",
+          "series": [
+            "StressIndex",
+            "FinConditions"
+          ]
+        },
+        {
+          "title": "Labor",
+          "series": [
+            "LaborConditions",
+            "LaborMomentum"
+          ]
+        },
+        {
+          "title": "Uncertainty",
+          "series": [
+            "PolicyUncertainty",
+            "Unemployment",
+            "CPI"
           ]
         }
       ]

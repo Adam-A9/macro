@@ -57,6 +57,8 @@ Curation choices:
 - **Decorative assets are dropped.** Bitcoin, and the duplicate homebuilder ETF, were removed.
 - **Eleven sector price charts become one ranked bar chart of returns.** Cleveland & McGill show position along a common scale is read more accurately than comparing separate charts [4].
 
+**Signals page** (composite indexes) uses its own layout, because a composite reading means nothing without its scale: "CFNAI −0.05" only makes sense once you know zero is trend and −0.7 is the recession line. Each card shows, always visible, what the index combines, a gauge of today's reading against the index's own range with the publisher's thresholds marked, a plain-English verdict colored by zone, and a 10-year sparkline with the thresholds dashed. Cards are grouped by the question they answer (growing? recession? stress? labor? uncertainty?), and a strip at the top gives each question's answer plus one dot per indicator so disagreement within a group stays visible. Thresholds are the publishers' own except where a card's note says the cut-off is the site's (the weekly index's ~2% trend, "high" stress above 2, "high" uncertainty above 150).
+
 **Modules per page** (reviewed for the measures the Fed and most economists watch):
 - **Growth & Consumer:**
   - real GDP (quarterly view at the annualized rate BEA headlines use) and the Atlanta Fed's GDPNow estimate
