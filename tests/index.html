@@ -35,7 +35,10 @@
 <!-- Source modules under test (load in dependency order) -->
 <script src="../js/config.js"></script>
 <script src="../js/api.js"></script>
-<!-- charts.js requires Chart.js; stub what ui.js needs -->
+<!-- charts.js needs Chart.js only to draw; a minimal stub lets its pure
+     helpers (e.g. clipRange) load, then drawing is stubbed for ui.js -->
+<script>window.Chart = { defaults: { font: {} } };</script>
+<script src="../js/charts.js"></script>
 <script>
   window.makeModuleChart = () => {};
   window.applyChartDefaults = () => {};
@@ -49,6 +52,7 @@
 <script src="api.test.js"></script>
 <script src="ui.test.js"></script>
 <script src="calendar.test.js"></script>
+<script src="charts.test.js"></script>
 
 <script>mocha.run();</script>
 </body>
