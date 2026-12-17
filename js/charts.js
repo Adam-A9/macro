@@ -72,6 +72,72 @@ const moduleBandsPlugin = {
   }
 };
 
+// ─── PANDEMIC CLIPPING ───────────────────────────────────
+// The 2020–21 swings (payrolls −20.5M, claims 6M, GDP −28% annualized) dwarf
+// every other reading and squash decades of normal movement into a flat line.
+// When they stretch the axis by 1.5x or more, scale the axis to the readings
+// outside that window instead, let the spike run off the edge, and label its
+// extreme (see outlierLabelPlugin). The data itself is never altered.
+const PANDEMIC = ['2020-02-01', '2021-12-31'];
+const CLIP_RATIO = 1.5;
+
+function clipRange(obs, reference) {
+  const normal = obs.filter(d => d.date < PANDEMIC[0] || d.date > PANDEMIC[1]).map(d => d.value);
+  if (normal.length < 8 || normal.length === obs.length) return null;
+  let lo = Math.min(...normal), hi = Math.max(...normal);
+  if (reference) { lo = Math.min(lo, reference.value); hi = Math.max(hi, reference.value); }
+  const all = obs.map(d => d.value);
+  const fullLo = Math.min(...all), fullHi = Math.max(...all);
+  const span = hi - lo;
+  if (!(span > 0) || (fullHi - fullLo) / span < CLIP_RATIO) return null;
+  // Round out to a "nice" step so the axis ticks land on round numbers.
+  const raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => st >= raw);
+  const min = Math.floor((lo - span * 0.04) / step) * step;
+  const max = Math.ceil((hi + span * 0.04) / step) * step;
+  return { min: lo >= 0 && min < 0 ? 0 : min, max };
+}
+
+// For each side the data runs off, the most extreme off-chart point.
+function clippedExtremes(obs, range) {
+  const out = [];
+  let top = null, bottom = null;
+  obs.forEach((d, i) => {
+    if (d.value > range.max && (!top || d.value > top.value)) top = { i, date: d.date, value: d.value };
+    if (d.value < range.min && (!bottom || d.value < bottom.value)) bottom = { i, date: d.date, value: d.value };
+  });
+  if (top) out.push(Object.assign(top, { side: 'top' }));
+  if (bottom) out.push(Object.assign(bottom, { side: 'bottom' }));
+  return out;
+}
+
+// Labels each clipped spike at the chart edge, e.g. "↓ Apr '20: −20.5M".
+const outlierLabelPlugin = {
+  id: 'outlierLabels',
+  afterDatasetsDraw(chart, args, opts) {
+    if (!opts || !opts.points || !opts.points.length) return;
+    const { ctx, chartArea: { left, right, top, bottom }, scales: { x } } = chart;
+    ctx.save();
+    ctx.font = '500 10px ' + (token('--font-sans') || 'system-ui, sans-serif');
+    ctx.textBaseline = 'middle';
+    opts.points.forEach(p => {
+      const text = (p.side === 'top' ? '↑ ' : '↓ ') + opts.format(p);
+      const w = ctx.measureText(text).width;
+      const px = x.getPixelForValue(p.i);
+      // Text sits beside the spike, flipped to the left near the right edge.
+      let tx = px + 6;
+      if (tx + w > right - 2) tx = px - 6 - w;
+      tx = Math.max(left + 2, tx);
+      const ty = p.side === 'top' ? top + 8 : bottom - 8;
+      ctx.fillStyle = token('--surface');
+      ctx.fillRect(tx - 3, ty - 7, w + 6, 14);
+      ctx.fillStyle = token('--ink-2');
+      ctx.fillText(text, tx, ty);
+    });
+    ctx.restore();
+  }
+};
+
 // Picks a "nice" year spacing so the x-axis shows at most maxLabels labels.
 function yearTickStep(labels, maxLabels) {
   if (!labels.length) return 1;
@@ -96,6 +162,10 @@ function makeModuleChart(canvasId, obs, display, opts = {}) {
   const isChange = display.mode && display.mode !== 'Level';
   const fmt = v => formatDisplayValue(v, display);
   const tickFmt = v => formatDisplayValue(v, Object.assign({}, display, { tick: true, decimals: Math.min(display.decimals, 2) }));
+
+  // Scale past the 2020–21 spikes when they would flatten the rest (linear axes only).
+  const clip = opts.log ? null : clipRange(obs, opts.reference);
+  const clipped = clip ? clippedExtremes(obs, clip) : [];
 
   const narrow = window.innerWidth < 700;
   const maxLabels = (opts.maxLabels || 10) / (narrow ? 2 : 1);
@@ -128,7 +198,7 @@ function makeModuleChart(canvasId, obs, display, opts = {}) {
 
   charts[canvasId] = new Chart(canvas.getContext('2d'), {
     type: opts.bars ? 'bar' : 'line',
-    plugins: [moduleBandsPlugin],
+    plugins: [moduleBandsPlugin, outlierLabelPlugin],
     data: { labels, datasets: [dataset] },
     options: {
       responsive: true,
@@ -147,6 +217,10 @@ function makeModuleChart(canvasId, obs, display, opts = {}) {
       plugins: {
         legend: { display: false },
         moduleBands: { highlight: opts.highlight || null, reference: opts.reference || null },
+        outlierLabels: {
+          points: clipped,
+          format: p => formatObsDate(p.date, 'short', opts.quarterly) + ': ' + fmt(p.value)
+        },
         tooltip: {
           backgroundColor: token('--surface-raised'),
           borderColor: token('--border-strong'),
@@ -191,10 +265,12 @@ function makeModuleChart(canvasId, obs, display, opts = {}) {
         y: {
           type: opts.log ? 'logarithmic' : 'linear',
           position: 'right',
-          grace: opts.log ? 0 : '6%',
+          grace: opts.log || clip ? 0 : '6%',
+          min: clip ? clip.min : undefined,
+          max: clip ? clip.max : undefined,
           // Keep the reference line (e.g. 2% target) inside the plot.
-          suggestedMin: opts.reference ? opts.reference.value : undefined,
-          suggestedMax: opts.reference ? opts.reference.value : undefined,
+          suggestedMin: !clip && opts.reference ? opts.reference.value : undefined,
+          suggestedMax: !clip && opts.reference ? opts.reference.value : undefined,
           border: { display: false },
           grid: {
             // Full-history charts drop the gridlines (too busy over decades);
