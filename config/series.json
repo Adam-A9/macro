@@ -119,6 +119,293 @@
       },
       "desc": ""
     },
+    "BBKGDP": {
+      "source": "fred",
+      "id": "BBKMGDP",
+      "label": "Monthly Real GDP Growth (Brave-Butters-Kelley)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "LeadingCLI": {
+      "source": "fred",
+      "id": "USALOLITOAASTSAM",
+      "label": "OECD Composite Leading Indicator (US)",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "change": "diff",
+      "target": {
+        "Level": 100,
+        "label": "Long-term trend"
+      },
+      "desc": ""
+    },
+    "RealIncomeExT": {
+      "source": "fred",
+      "id": "W875RX1",
+      "label": "Real Personal Income excluding Transfers",
+      "unit": "B$",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": ""
+    },
+    "AggHours": {
+      "source": "fred",
+      "id": "AWHI",
+      "label": "Aggregate Weekly Hours Index",
+      "unit": "",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": ""
+    },
+    "Curve3M": {
+      "source": "fred",
+      "id": "T10Y3M",
+      "label": "Yield Curve (10Y – 3M)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "sample": "monthly",
+      "mode": "Level",
+      "target": {
+        "Level": 0,
+        "label": "Inverted below"
+      },
+      "desc": ""
+    },
+    "TempHelp": {
+      "source": "fred",
+      "id": "TEMPHELPS",
+      "label": "Temporary Help Services Employment",
+      "unit": "K",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": ""
+    },
+    "ANFCI": {
+      "source": "fred",
+      "id": "ANFCI",
+      "label": "Adjusted Financial Conditions (Chicago Fed)",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "sample": "monthly",
+      "mode": "Level",
+      "change": "diff",
+      "target": {
+        "Level": 0,
+        "label": "Average"
+      },
+      "desc": ""
+    },
+    "KCFSI": {
+      "source": "fred",
+      "id": "KCFSI",
+      "label": "Financial Stress Index (Kansas City Fed)",
+      "unit": "",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "change": "diff",
+      "target": {
+        "Level": 0,
+        "label": "Average"
+      },
+      "desc": ""
+    },
+    "Unemployed": {
+      "source": "fred",
+      "id": "UNEMPLOY",
+      "label": "Unemployed Persons",
+      "unit": "K",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "MedianCPI": {
+      "source": "fred",
+      "id": "MEDCPIM158SFRBCLE",
+      "label": "Median CPI (Cleveland Fed, 12-month)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "StickyCPI": {
+      "source": "fred",
+      "id": "CORESTICKM159SFRBATL",
+      "label": "Sticky-Price Core CPI (Atlanta Fed, 12-month)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "InflExp1Y": {
+      "source": "fred",
+      "id": "EXPINF1YR",
+      "label": "1-Year Expected Inflation (Cleveland Fed)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "InflExp10Y": {
+      "source": "fred",
+      "id": "EXPINF10YR",
+      "label": "10-Year Expected Inflation (Cleveland Fed)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "Sentiment": {
+      "source": "fred",
+      "id": "UMCSENT",
+      "label": "Consumer Sentiment (University of Michigan)",
+      "unit": "",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "Level",
+      "change": "diff",
+      "desc": ""
+    },
+    "EquityVol": {
+      "source": "fred",
+      "id": "EMVOVERALLEMV",
+      "label": "Equity Market Volatility Tracker",
+      "unit": "",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "Level",
+      "change": "diff",
+      "desc": ""
+    },
+    "CPSpread": {
+      "source": "fred",
+      "id": "CPFF",
+      "label": "Commercial Paper minus Fed Funds (3-Month)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "sample": "monthly",
+      "mode": "Level",
+      "desc": ""
+    },
+    "MortgageDelinq": {
+      "source": "fred",
+      "id": "DRSFRMACBS",
+      "label": "Mortgage Delinquency Rate",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "QoQ",
+      "mode": "Level",
+      "desc": ""
+    },
+    "LoanStandards": {
+      "source": "fred",
+      "id": "DRTSCILM",
+      "label": "Banks Tightening Business Loan Standards (net %)",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "QoQ",
+      "mode": "Level",
+      "change": "diff",
+      "desc": ""
+    },
+    "TermPremium": {
+      "source": "fred",
+      "id": "THREEFYTP10",
+      "label": "10-Year Term Premium (Kim-Wright)",
+      "unit": "%",
+      "decimals": 2,
+      "freq": "MoM",
+      "sample": "monthly",
+      "mode": "Level",
+      "desc": ""
+    },
+    "ClaimsAvg": {
+      "source": "fred",
+      "id": "IC4WSA",
+      "label": "Initial Claims, 4-Week Average",
+      "unit": "",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "HiresRate": {
+      "source": "fred",
+      "id": "JTSHIR",
+      "label": "Hires Rate",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "LayoffRate": {
+      "source": "fred",
+      "id": "JTSLDR",
+      "label": "Layoffs and Discharges Rate",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "LongTermUnemp": {
+      "source": "fred",
+      "id": "LNS13025703",
+      "label": "Long-Term Unemployed (27+ weeks), Share of Unemployed",
+      "unit": "%",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "Level",
+      "desc": ""
+    },
+    "RealM2": {
+      "source": "fred",
+      "id": "M2REAL",
+      "label": "Real M2 Money Stock",
+      "unit": "B$",
+      "decimals": 1,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": ""
+    },
+    "BankCredit": {
+      "source": "fred",
+      "id": "TOTBKCR",
+      "label": "Bank Credit, All Commercial Banks",
+      "unit": "B$",
+      "decimals": 0,
+      "freq": "MoM",
+      "sample": "monthly",
+      "mode": "YoY",
+      "desc": ""
+    },
+    "ConsumerCredit": {
+      "source": "fred",
+      "id": "TOTALSL",
+      "label": "Consumer Credit Outstanding",
+      "unit": "M$",
+      "decimals": 0,
+      "freq": "MoM",
+      "mode": "YoY",
+      "desc": ""
+    },
     "GDPNow": {
       "source": "fred",
       "id": "GDPNOW",
@@ -1107,36 +1394,109 @@
           "series": [
             "ActivityIndex",
             "WeeklyIndex",
-            "Coincident"
+            "Coincident",
+            "GDPNow",
+            "BBKGDP",
+            "LeadingCLI",
+            "IndPro",
+            "CapUtil",
+            "CoreCapex"
           ]
         },
         {
           "title": "Recession",
           "series": [
             "RecessionProb",
-            "SahmRule"
-          ]
-        },
-        {
-          "title": "Stress",
-          "series": [
-            "StressIndex",
-            "FinConditions"
+            "SahmRule",
+            "Spread",
+            "Curve3M",
+            "ClaimsAvg",
+            "RealIncomeExT",
+            "AggHours",
+            "TempHelp",
+            "Permits"
           ]
         },
         {
           "title": "Labor",
           "series": [
             "LaborConditions",
-            "LaborMomentum"
+            "LaborMomentum",
+            "JOLTS",
+            "Unemployed",
+            "QuitRate",
+            "HiresRate",
+            "LayoffRate",
+            "PrimeEPOP",
+            "LongTermUnemp",
+            "Payrolls"
+          ]
+        },
+        {
+          "title": "Inflation",
+          "series": [
+            "MedianCPI",
+            "StickyCPI",
+            "TrimmedPCE",
+            "AHE",
+            "CPI",
+            "WageTracker",
+            "InflExp1Y",
+            "InflExp10Y",
+            "Fwd5y5y",
+            "MichExp"
+          ]
+        },
+        {
+          "title": "Consumers",
+          "series": [
+            "Sentiment",
+            "RealPCE",
+            "RealRetail",
+            "SavingRate",
+            "CCDelinquency",
+            "DebtService",
+            "ConsumerCredit"
+          ]
+        },
+        {
+          "title": "Housing",
+          "series": [
+            "Mortgage30",
+            "MonthsSupply",
+            "MortgageDelinq"
+          ]
+        },
+        {
+          "title": "Stress",
+          "series": [
+            "StressIndex",
+            "KCFSI",
+            "FinConditions",
+            "ANFCI",
+            "CreditSpread",
+            "CPSpread",
+            "VIX",
+            "LoanStandards"
+          ]
+        },
+        {
+          "title": "Rates",
+          "series": [
+            "FedFunds",
+            "CorePCE",
+            "RealYield10Y",
+            "TermPremium",
+            "RealM2",
+            "BankCredit"
           ]
         },
         {
           "title": "Uncertainty",
           "series": [
             "PolicyUncertainty",
-            "Unemployment",
-            "CPI"
+            "EquityVol",
+            "Unemployment"
           ]
         }
       ]
